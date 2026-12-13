@@ -1,0 +1,243 @@
+@font-face{font-family:Unbounded;src:url(assets/fonts/unbounded-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Unbounded;src:url(assets/fonts/unbounded-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(assets/fonts/worksans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(assets/fonts/worksans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --nacht:#0b1220;   /* Hero, Fuß */
+  --silber:#eef0f3;  /* Grund */
+  --blech:#d9dde3;
+  --grau:#5b6472;
+  --blau:#3d5bff;    /* Akzent */
+  --rot:#ff3b30;     /* Rücklicht, nur winzig */
+  --rand:clamp(20px,4vw,56px);
+  --kopf:Unbounded,system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--silber);color:var(--nacht);font:400 17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:var(--kopf);font-weight:800;line-height:1.02;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5.4vw,80px)}
+h3{font-size:clamp(19px,1.6vw,24px);letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blau);outline-offset:4px}
+em{font-style:normal;color:var(--blau)}
+
+/* Kilometerzähler */
+.odo{display:inline-flex;font-family:var(--kopf);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.odo .z{display:inline-block;height:1em;overflow:hidden;width:.82em;text-align:center}
+.odo .z>span{display:block;transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+.odo .z>span>i{display:block;height:1em;font-style:normal}
+
+/* Intro */
+.intro{position:fixed;inset:0;z-index:50;background:var(--nacht);color:var(--silber);display:grid;place-content:center;justify-items:center;gap:18px}
+.intro__odo{display:flex;align-items:baseline;gap:12px;font-size:clamp(44px,9vw,120px);padding:.2em .35em;border:2px solid #ffffff22;border-radius:6px;background:#060a12}
+.intro__odo small{font:600 16px "Work Sans";color:var(--grau)}
+.intro p{font:600 13px "Work Sans";letter-spacing:.06em;color:#8f99a8}
+.ohne-intro .intro{display:none}
+
+/* Mittelstreifen: Scroll-Fortschritt am linken Rand */
+.streifen{position:fixed;left:calc(var(--rand)/2 - 2px);top:0;bottom:0;width:4px;z-index:5;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,var(--blau) 0 28px,transparent 28px 56px);background-position:0 var(--fahrt,0px);opacity:.6}
+
+/* Navigation */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--rand);color:var(--silber);background:#0b1220f2}
+.marke{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 13px/1.15 "Work Sans"}
+.marke b{font:800 15px var(--kopf);border:2px solid currentColor;padding:7px 8px;transform:skewX(-12deg)}
+.nav nav{display:flex;gap:clamp(16px,3vw,40px)}
+.nav nav a{text-decoration:none;font-weight:600;font-size:15px;position:relative}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.tacho{display:flex;align-items:baseline;gap:8px;font-size:17px}
+.tacho small{font-size:12px;opacity:.7}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;background:var(--nacht);color:var(--silber);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto;padding:110px var(--rand) 40px;overflow:hidden}
+/* Hero: seine echten Autos vom Hof, nachts gegradet; Bilder kommen per main.js aus dem Bestand */
+.galerie{position:absolute;inset:0;overflow:hidden;background:#05080f}
+.galerie::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0b1220d9 0%,#14215c66 38%,#0b122033 55%,#0b1220f2 100%),radial-gradient(120% 90% at 60% 55%,transparent 40%,#05080fcc 100%)}
+.galerie::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#dfe7ff1f 50%,transparent 58%);transform:translateX(-100%);animation:lichtkante 7s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes lichtkante{0%,45%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.bild{position:absolute;inset:0;margin:0;opacity:0}
+.bild:first-child{opacity:1}
+.bild img{width:100%;height:100%;object-fit:cover;object-position:55% 62%;filter:brightness(.6) contrast(1.15) saturate(.8);transform:scale(1.18);will-change:transform}
+.bild figcaption{position:absolute;z-index:2;right:var(--rand);bottom:150px;text-align:right;font:600 16px/1.3 "Work Sans",system-ui,sans-serif;color:#fff}
+.bild figcaption small{display:block;font-weight:400;font-size:13px;color:#9fb0ff}
+.hero>*:not(.galerie):not(.blitz):not(.hero__zwei){position:relative;z-index:1}
+.hero__oben{display:flex;justify-content:space-between;font-size:14px;line-height:1.5;color:#aab3c2;align-self:start}
+.hero__oben p:last-child{text-align:right}
+.hero__titel{font-size:clamp(36px,10.2vw,200px);line-height:.9;letter-spacing:-.045em;margin:0 0 34px}
+.hero__titel .zeile{display:block;white-space:nowrap}
+.hero__titel em{display:block;font-weight:400;letter-spacing:-.03em;font-size:max(.3em,20px);margin:.35em 0 0 .08em;color:#9fb0ff}
+.hero__unten{display:flex;align-items:center;gap:16px}
+
+/* Knöpfe: schräg wie in Fahrt */
+.knopf{display:inline-flex;text-decoration:none;background:var(--blau);color:#fff;font:600 16px "Work Sans";padding:18px 34px;white-space:nowrap;transform:skewX(-14deg);transition:background .3s}
+.knopf span{transform:skewX(14deg)}
+.knopf:hover{background:#fff;color:var(--nacht)}
+.rund{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid #ffffff40;color:#fff;transition:border-color .3s,background .3s}
+.rund svg{width:24px;fill:currentColor}
+.rund:hover{background:#25d366;border-color:#25d366}
+
+/* Leistungen: waagerechte Fahrt */
+.leistungen{overflow:hidden;padding:clamp(80px,10vw,140px) 0}
+.leistungen__spur{display:flex;gap:24px;padding:0 var(--rand);width:max-content}
+.karte{width:min(420px,78vw);min-height:440px;padding:36px;background:#fff;display:flex;flex-direction:column;gap:16px;border-radius:4px;box-shadow:0 1px 0 var(--blech)}
+.karte .nr{font:800 64px var(--kopf);color:transparent;-webkit-text-stroke:1.5px var(--blau);margin-bottom:auto}
+.karte p{color:var(--grau)}
+.karte--titel{background:none;box-shadow:none;width:min(620px,86vw);justify-content:flex-end;padding-left:0}
+.karte--titel p{font-size:19px;max-width:30em;color:var(--nacht)}
+
+/* Band */
+.band{background:var(--blau);color:#fff;overflow:hidden;padding:22px 0;transform:rotate(-1.5deg);margin:0 -10px}
+.band__inhalt{display:flex;align-items:center;gap:28px;width:max-content;font:800 clamp(18px,2vw,28px) var(--kopf);white-space:nowrap}
+.band i{width:14px;height:14px;background:#fff;transform:skewX(-14deg)}
+
+/* Ablauf */
+.ablauf{padding:clamp(100px,12vw,180px) var(--rand)}
+.ablauf h2{max-width:11em}
+.ablauf ol{list-style:none;margin:70px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.ablauf li{border-top:2px solid var(--nacht);padding-top:26px;display:flex;flex-direction:column;gap:12px}
+.ablauf li p{color:var(--grau)}
+.odo.gross{font-size:clamp(56px,6vw,96px);color:var(--blau)}
+
+/* Bestand */
+.bestand{overflow:hidden;background:var(--nacht);color:var(--silber);padding:clamp(100px,12vw,170px) var(--rand)}
+.portal{display:grid;grid-template-columns:1fr auto;align-items:end;text-decoration:none;border:2px solid #ffffff2a;padding:34px 38px;border-radius:4px;transition:border-color .3s,background .3s}
+.portal:hover{border-color:var(--blau);background:#111a2e}
+.portal__klein{grid-column:1/-1;font-size:14px;color:#8f99a8;margin-bottom:8px}
+.portal__gross{font:800 clamp(40px,6vw,92px)/1 var(--kopf);letter-spacing:-.04em}
+.portal__pfeil{font:400 clamp(40px,5vw,72px)/1 var(--kopf);color:var(--blau);transition:transform .4s}
+.portal:hover .portal__pfeil{transform:translateX(10px)}
+.bestand__neben{color:#8f99a8;font-size:15px;margin-top:22px}
+
+/* Über */
+.ueber{padding:clamp(100px,12vw,180px) var(--rand);display:grid;grid-template-columns:auto 1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.ueber__zahl{display:flex;flex-direction:column;gap:10px}
+.odo.riesig{font-size:clamp(80px,13vw,220px);letter-spacing:-.05em}
+.ueber__zahl small{font-size:14px;color:var(--grau);padding-left:6px}
+.ueber__text p{font-size:clamp(18px,1.5vw,21px);margin:26px 0 30px;max-width:30em}
+.sterne{display:inline-flex;gap:12px;align-items:center;text-decoration:none;font-weight:600;border-bottom:2px solid var(--nacht);padding-bottom:6px}
+.sterne b{color:var(--blau);letter-spacing:.1em}
+
+/* Kontakt */
+.kontakt{padding:clamp(90px,10vw,150px) var(--rand);background:#fff}
+.kontakt__raster{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px}
+.kontakt h3{font-size:15px;color:var(--blau);margin-bottom:16px;letter-spacing:0}
+.kontakt p{font-size:19px}
+.kontakt .klein{font-size:15px;color:var(--grau);margin-top:10px}
+.nummer{display:block;font:800 clamp(26px,2.6vw,38px) var(--kopf);text-decoration:none;letter-spacing:-.02em}
+.linie{display:inline-block;margin-top:18px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--blau);padding-bottom:3px}
+
+/* Fuß */
+.fuss{background:var(--nacht);color:#aab3c2;padding:60px var(--rand) 40px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;font-size:14px}
+.fuss__marke{font:800 clamp(20px,2.4vw,32px) var(--kopf);color:var(--silber);flex-basis:100%}
+.fuss__marke em{font-weight:400}
+.fuss__links{display:flex;gap:24px}
+.fuss__links a{text-decoration:none}
+.fuss__links a:hover{color:#fff}
+.fuss__klein{margin-left:auto;opacity:.6}
+
+/* Cursor */
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--blau);border-radius:50%;pointer-events:none;z-index:60;transition:width .25s,height .25s,margin .25s,background .25s;opacity:0}
+.cursor.an{opacity:1}
+.cursor.gross{width:70px;height:70px;margin:-35px 0 0 -35px;background:#3d5bff22}
+@media (hover:none){.cursor{display:none}}
+
+
+/* --- krasser: HUD, zweite Botschaft, Blitz, Warp, Bänder, Riesenzeile, Kipp-Karten --- */
+.hero__titel{transform-origin:20% 60%;will-change:transform}
+.hud{margin-left:auto;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:14px;align-items:end;color:#fff}
+.hud svg{grid-row:1/3;width:120px;overflow:visible}
+.hud path{fill:none;stroke-width:7;stroke-linecap:round}
+.hud__grund{stroke:#ffffff1f}
+.hud__bogen{stroke:var(--blau);stroke-dasharray:157.08;stroke-dashoffset:157.08;filter:drop-shadow(0 0 6px #3d5bff)}
+.hud__zahl{font:800 40px/1 var(--kopf);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.hud small{font-size:12px;color:#8f99a8}
+.hero__zwei{position:absolute;left:var(--rand);right:var(--rand);top:50%;transform:translateY(-50%);z-index:2;margin:0;font:800 clamp(38px,8vw,140px)/.95 var(--kopf);letter-spacing:-.04em;color:#fff;opacity:0;pointer-events:none;text-align:center}
+.blitz{position:absolute;inset:0;z-index:3;background:var(--silber);opacity:0;pointer-events:none}
+.baender{position:relative;padding:40px 0;overflow:hidden}
+.band--zwei{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) rotate(2.5deg);background:var(--nacht);color:var(--silber)}
+.band--zwei i{background:var(--blau)}
+.band:not(.band--zwei){position:relative;z-index:1}
+.riesenzeile{margin:0 0 70px calc(var(--rand) * -1);white-space:nowrap;font:800 clamp(90px,16vw,280px)/.85 var(--kopf);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px #3d5bff88}
+.leistungen{perspective:1200px}
+.karte{transition:box-shadow .4s;transform-style:preserve-3d;will-change:transform}
+.karte:not(.karte--titel):hover{box-shadow:0 30px 60px -20px #0b122040}
+.karte:not(.karte--titel):hover .nr{color:var(--blau)}
+.karte .nr{transition:color .4s}
+
+
+/* Bestand: Empfehlung + Hof */
+.bestand__kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:56px}
+.bestand__kopf h2{max-width:9em}
+.bestand__kopf p{color:#8f99a8}
+.bestand__kopf b{color:#fff}
+.star{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-bottom:clamp(60px,8vw,110px)}
+.star__bild{position:relative;overflow:hidden;border-radius:6px;aspect-ratio:16/10.4;background:#111a2e;clip-path:inset(0 0 0 0)}
+.star__bild img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transform:scale(1.04)}
+.star__licht{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff55 48%,#9fb0ff33 52%,transparent 65%);transform:translateX(-120%);mix-blend-mode:screen;pointer-events:none}
+.star__label{display:inline-block;font-weight:600;font-size:13px;color:#fff;background:var(--blau);padding:6px 14px;transform:skewX(-14deg);margin-bottom:22px}
+.star h3{font-size:clamp(34px,4.4vw,68px);line-height:.95;letter-spacing:-.04em}
+.star h3 small{display:block;font:600 16px "Work Sans";letter-spacing:.02em;color:#9fb0ff;margin-bottom:10px}
+.star__extras{color:#aab3c2;margin:16px 0 26px}
+.star__preis{font:800 clamp(44px,5.4vw,84px)/1 var(--kopf);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.star__daten{list-style:none;margin:28px 0 32px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;background:#ffffff1a;border:1px solid #ffffff1a;border-radius:4px;overflow:hidden}
+.star__daten li{background:var(--nacht);padding:14px 16px;font-size:12px;color:#8f99a8}
+.star__daten b{display:block;font:600 16px "Work Sans";color:#fff;margin-bottom:2px}
+.star__knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px}
+.linie.hell{color:#fff;margin-top:0}
+.hof{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:22px;margin-bottom:60px;perspective:1400px}
+.wagen{background:#111a2e;border:1px solid #ffffff14;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .35s;transform-style:preserve-3d}
+.wagen:hover{border-color:#3d5bff99}
+.wagen__bild{position:relative;aspect-ratio:16/10.4;overflow:hidden}
+.wagen__bild img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transform:scale(1.04);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.wagen:hover .wagen__bild img{transform:scale(1.12)}
+.wagen__zustand{position:absolute;right:12px;bottom:12px;font-size:12px;font-weight:600;background:#0b1220d9;color:#cfe0ff;padding:5px 10px;border-radius:3px}
+.wagen__zustand.warn{background:#ff3b30;color:#fff}
+.wagen__info{padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.wagen__marke{font-size:13px;font-weight:600;color:#9fb0ff}
+.wagen h3{font-size:20px;line-height:1.15}
+.wagen__daten{font-size:14px;color:#aab3c2;margin-top:6px}
+.wagen__extras{font-size:13px;color:#6f7a8b}
+.wagen__fuss{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px;border-top:1px solid #ffffff14}
+.wagen__fuss b{font:800 24px var(--kopf);letter-spacing:-.03em}
+.wagen__fuss a{text-decoration:none;font-weight:600;color:#9fb0ff}
+.wagen__fuss a:hover{color:#fff}
+@media (max-width:860px){.star{grid-template-columns:minmax(0,1fr)}}
+
+/* Mobil */
+@media (max-width:860px){
+  .nav nav{display:none}
+  .tacho small{display:none}
+  .hero__oben p:last-child{display:none}
+  .hud small{display:none}
+  .hud svg{width:84px}
+  .hud__zahl{font-size:24px}
+  .riesenzeile{font-size:22vw}
+  .leistungen__spur{flex-direction:column;width:auto}
+  .karte,.karte--titel{width:auto;min-height:0}
+  .karte .nr{margin-bottom:12px}
+  .ablauf ol,.kontakt__raster{grid-template-columns:1fr}
+  .bestand,.ueber{grid-template-columns:minmax(0,1fr)}
+  .fuss__klein{margin-left:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .galerie::after{animation:none;display:none}
+  .intro{display:none}
+  .warp{display:none}
+  .odo .z>span{transition:none}
+  *{scroll-behavior:auto}
+}
+
+/* social icons (add_socials.py): inherit each site's colours */
+.socials { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.socials a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: inherit;
+  border: 1px solid currentColor; opacity: .8; transition: transform .3s, opacity .3s, background .3s; text-decoration: none; }
+.socials a:hover, .socials a:focus-visible { opacity: 1; transform: translateY(-3px); }
+.socials svg { width: 18px; height: 18px; fill: currentColor; }
+@media(max-width:860px){.bild figcaption{bottom:auto;top:200px;font-size:14px}.bild img{object-position:62% 70%}}
+@media(max-width:520px){.hud svg{width:64px}.hud{column-gap:8px}.hud small{display:none}}
+.mail{margin:14px 0 0}.mail a{color:inherit}
